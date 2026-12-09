@@ -10,6 +10,15 @@ export default defineConfig({
     // host: '147.102.246.150',
     // host: '147.102.75.206',
     // port: 5174,
+
+    //this was not needed finally.
+    // proxy: {
+    //   '/api': {
+    //     target: 'https://localhost:8595', // Your backend URL
+    //     changeOrigin: true,
+    //   }
+    // },
+
     https: {
       // key: fs.readFileSync('/home/ltsp/147.102.246.150+2-key.pem'),
       // cert: fs.readFileSync('/home/ltsp/147.102.246.150+2.pem')
