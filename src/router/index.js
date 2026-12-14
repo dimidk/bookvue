@@ -10,6 +10,7 @@ import Login from '../components/LoginFolder/Login.vue';
 import Callback from '../components/LoginFolder/Callback.vue';
 import Admin from '../components/views/Admin.vue';
 import Error from '../components/LoginFolder/Error.vue';
+import PublicCalendar from '../components/views/PublicCalendar.vue';
 import keycloak, { getToken, initKeycloak, isAuthenticated } from '../auth/AuthService';
 
 //changes to redirect to application. So far just logged in. I want to have a token and with this token to navigate between vues
@@ -28,15 +29,28 @@ const routes = [
   // { path: '/header', component: Header },
   { path: '/admin', component: Admin },
   { path: '/room', component: Room },
-  { path: '/calendar', component: Calendar }
+  { path: '/calendar', component: Calendar },
+  { path: '/public-calendar', component: PublicCalendar, meta: { requiresAuth: false } },
 ];
+
 
 const router = createRouter({
   history: createWebHistory(),
   routes
 });
 
-router.beforeEach(async (to) => {
+// router.beforeEach(async (to) => {
+router.beforeEach(async (to,from,next) => {
+
+ //v14 deploy with the option when there is no authentication.
+  if (!to.meta.requiresAuth) {
+    console.log("no authentication required for this route");
+    next();
+    return true;
+  } 
+
+
+
   if (to.meta.requiresAuth && !isAuthenticated()) {
     // This will automatically redirect to Keycloak
    await initKeycloak();
